@@ -31,12 +31,13 @@ class StudentRegistration(models.Model):
     first_name = models.CharField(max_length=100)
     middle_name = models.CharField(max_length=100, blank=True)
     surname = models.CharField(max_length=100)
-
+    email = models.EmailField(max_length=100)
     date_of_birth = models.DateField()
     gender = models.CharField(
         max_length=10,
         choices=Gender.choices
     )
+    
 
     phone_number = models.CharField(max_length=20)
     residential_address = models.TextField()
@@ -84,6 +85,7 @@ class StudentRegistration(models.Model):
     last_class_attended = models.CharField(
         max_length=100
     )
+    upload = models.FileField()
 
     def __str__(self):
         return f"{self.surname} - {self.registration_reference}"
@@ -94,3 +96,6 @@ class StudentRegistration(models.Model):
             choices=RegistrationStatus.choices,
             default=RegistrationStatus.DRAFT
         )
+
+
+    

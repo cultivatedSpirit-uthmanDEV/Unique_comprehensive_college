@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     "accounts",
     "admissions",
     "staff",
+    "academics"
 ]
 
 MIDDLEWARE = [
